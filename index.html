@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQI Monitoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <!-- Logo or Website Title -->
+        <div class="logo">
+            AQI Tracker
+        </div>
+    
+        <!-- Navigation Menu -->
+        <nav class="nav">
+            <a href="index.html" class="nav-button">Home</a>
+            <a href="ranking.html" class="nav-button">Ranking</a>
+            <a href="monitor.html" class="nav-button">Monitors</a>
+            <a href="about.html" class="nav-button">About Us</a>
+            <a href="contact.html" class="nav-button">Contact Us</a>
+            <a href="login.html" class="nav-button login-btn">Login</a>
+        </nav>
+    
+        <!-- Search Bar (optional, can be removed if not needed) -->
+       
+    </header>
+
+    <section class="search-section">
+        <h2>Check Air Quality Index (AQI)</h2>
+        <form>
+            <input type="text" placeholder="Enter city name" id="search">
+            <button type="submit">Search</button>
+        </form>
+    </section>
+
+    <section class="aqi-display">
+        <h2>CURRENT POLLUTANTS LEVEL</h2>
+        <div id="aqi-data">
+            <!-- Display AQI data here -->
+        </div>
+    </section>
+
+
+    <section>
+        <style>
+            /* Style for the main container */
+            .container1 {
+                display:flex;
+                align-items: center;
+                padding: 50px;
+                width: 100%;
+                background-color: white;
+                border-radius: 10px;
+                box-shadow: 4px 4px 4px 4px rgba(0, 0, 0, 0.1);
+                margin: 40px auto;
+                justify-content: space-between;
+
+            }
+    
+            /* Style for the individual mini-divs */
+            .mini-div {
+                width: 25%;
+                height: 50%;
+                margin: 10px 10px;
+                padding: 10px;
+                display: flex;
+                justify-content: space-around;
+                border: 1px solid #ccc;
+                background-color: #ffffff;
+                text-align: center;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                color: blak;
+                border-radius: 5px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+                font-weight: bold;
+            }
+
+           
+        </style>
+    
+        <div class="container1">
+            <!-- Main container div -->
+            <div class="mini-div" id="mii">H : 0</div>
+            <div class="mini-div" id="mii2">P : 0</div>
+            <div class="mini-div" id="mii3">T : 0</div>
+            <div class="mini-div" id="mii4">W : 0</div>
+            <div class="mini-div" id="mii5">WG : 0</div>
+            <div class="mini-div" id="mii6">PM2.5: 0</div>
+        </div>
+    
+   
+
+    </section>
+    
+    
+    <section></section>
+       <div class="suggestion-slider" id="suggestionSlider">
+        <span class="close-btn" onclick="closeSlider()">×</span>
+        <h3>Awareness </h3>
+        <p>please wear mask Unnessary don't Outside.</p>
+       </div>
+    </section>
+
+    <section class="ranking-section">
+        <h2 style="text-align: center;">Top 5 Major Locations by AQI</h2><br><br>
+        <table class="aqi-ranking-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Location</th>
+                    <th>Current AQI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background-color: #d4f8d4;">
+                    <td>1</td>
+                    <td>Delhi</td>
+                    <td style="background-color: #ff6b6b; color: white;">220</td>
+                </tr>
+                <tr style="background-color: #ffefc1;">
+                    <td>2</td>
+                    <td>Mumbai</td>
+                    <td style="background-color: #ffb84d; color: white;">150</td>
+                </tr>
+                <tr style="background-color: #fff8c4;">
+                    <td>3</td>
+                    <td>Bangalore</td>
+                    <td style="background-color: #ffd700; color: black;">95</td>
+                </tr>
+                <tr style="background-color: #ffdddd;">
+                    <td>4</td>
+                    <td>Kolkata</td>
+                    <td style="background-color: #ff5757; color: white;">200</td>
+                </tr>
+                <tr style="background-color: #d4f8d4;">
+                    <td>5</td>
+                    <td>Chennai</td>
+                    <td style="background-color: #3dff3d; color: white;">45</td>
+                </tr>
+            </tbody>
+        </table>
+    
+        <!-- Read More Button -->
+        <div class="read-more">
+            <a href="ranking.html" class="read-more-link">Read More</a>
+        </div>
+    </section>
+    <h1>Air Quality Comparison: Select Pollutant & Cities</h1>
+
+    <!-- Container for graph and controls -->
+    <div class="container">
+        <!-- Dropdown for top 5 location selection -->
+        <div class="selection-section">
+            <label for="location1">Select First Location:</label>
+            <select id="location1">
+                <option value="delhi">Delhi</option>
+                <option value="chennai">Chennai</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="kolkata">Kolkata</option>
+                <option value="bangalore">Bangalore</option>
+            </select>
+    
+            <label for="location2">Select Second Location:</label>
+            <select id="location2">
+                <option value="delhi">Delhi</option>
+                <option value="chennai">Chennai</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="kolkata">Kolkata</option>
+                <option value="bangalore">Bangalore</option>
+            </select>
+    
+            <label for="pollutant">Select Pollutant:</label>
+            <select id="pollutant">
+                <option value="pm2_5">PM2.5</option>
+                <option value="pm10">PM10</option>
+                <option value="o3">Ozone (O3)</option>
+                <option value="co2">Carbon Dioxide (CO2)</option>
+            </select>
+        </div>
+    
+        <!-- Graph container -->
+        <canvas id="airQualityGraph" width="400" height="200"></canvas>
+    
+        <div class="info-text">Air quality data for selected pollutants in µg/m³ from selected cities.</div>
+    </div>
+    
+    <!-- Include Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Get references to dropdowns
+        const location1 = document.getElementById('location1');
+        const location2 = document.getElementById('location2');
+        const pollutant = document.getElementById('pollutant');
+        const ctx = document.getElementById('airQualityGraph').getContext('2d');
+    
+        // Air quality data for different locations and pollutants
+        const airQualityData = {
+            delhi: {
+                pm2_5: [310, 280, 295, 310, 305, 320, 300, 275, 310, 285, 290, 310, 320, 295, 285, 310, 300, 320, 305, 295, 310, 300, 320, 310, 295],
+                pm10: [120, 115, 130, 125, 135, 140, 120, 125, 130, 140, 130, 125, 120, 135, 130, 120, 125, 135, 130, 120, 135, 120, 125, 130, 135],
+                o3: [80, 85, 75, 90, 95, 85, 80, 90, 95, 85, 80, 75, 90, 85, 80, 90, 85, 75, 95, 90, 80, 85, 75, 90, 85],
+                co2: [400, 410, 420, 405, 415, 400, 405, 410, 420, 405, 415, 420, 400, 410, 420, 405, 400, 420, 410, 415, 400, 405, 420, 410, 405]
+            },
+            chennai: {
+                pm2_5: [150, 130, 140, 160, 150, 135, 145, 155, 160, 135, 145, 150, 160, 130, 140, 150, 160, 140, 150, 135, 160, 150, 140, 130, 155],
+                pm10: [60, 70, 75, 80, 70, 75, 60, 70, 75, 80, 70, 65, 70, 75, 80, 65, 70, 75, 70, 75, 80, 60, 75, 70, 75],
+                o3: [40, 45, 50, 55, 50, 45, 40, 55, 50, 45, 50, 40, 55, 50, 40, 55, 50, 45, 50, 55, 45, 40, 50, 55, 50],
+                co2: [380, 390, 400, 385, 395, 380, 385, 390, 400, 385, 395, 400, 380, 390, 400, 385, 380, 400, 390, 395, 380, 385, 400, 390, 385]
+            },
+            mumbai: {
+                pm2_5: [210, 200, 215, 220, 230, 225, 215, 205, 220, 215, 225, 215, 210, 200, 230, 225, 210, 225, 215, 220, 200, 210, 225, 215, 230],
+                pm10: [110, 115, 120, 115, 125, 130, 110, 125, 120, 115, 130, 125, 120, 115, 125, 130, 110, 115, 130, 120, 125, 115, 125, 130, 110],
+                o3: [65, 70, 75, 70, 80, 75, 70, 75, 80, 65, 70, 80, 70, 65, 80, 75, 70, 65, 80, 70, 75, 70, 80, 75, 65],
+                co2: [385, 395, 400, 390, 395, 385, 395, 400, 390, 395, 400, 385, 390, 395, 400, 385, 390, 395, 400, 390, 385, 395, 390, 395, 400]
+            },
+            kolkata: {
+                pm2_5: [190, 185, 200, 195, 185, 200, 190, 180, 195, 200, 190, 180, 195, 185, 190, 195, 200, 190, 185, 195, 185, 200, 195, 190, 185],
+                pm10: [90, 95, 100, 105, 95, 90, 100, 105, 90, 100, 95, 105, 100, 90, 95, 105, 90, 95, 105, 100, 90, 95, 105, 90, 95],
+                o3: [55, 50, 60, 65, 55, 60, 65, 55, 50, 60, 55, 60, 65, 55, 50, 65, 60, 55, 65, 55, 50, 60, 65, 55, 60],
+                co2: [375, 380, 390, 385, 380, 375, 380, 390, 385, 390, 380, 385, 375, 390, 385, 380, 385, 375, 380, 385, 390, 375, 385, 380, 390]
+            },
+            bangalore: {
+                pm2_5: [180, 170, 185, 190, 175, 180, 190, 185, 170, 180, 190, 175, 185, 180, 170, 190, 185, 175, 180, 170, 190, 175, 180, 170, 185],
+                pm10: [80, 85, 90, 85, 90, 80, 85, 90, 80, 85, 90, 85, 80, 90, 85, 80, 85, 90, 80, 85, 90, 80, 90, 85, 80],
+                o3: [50, 55, 50, 60, 55, 50, 60, 55, 50, 55, 60, 50, 55, 60, 55, 50, 60, 55, 50, 60, 55, 50, 60, 55, 50],
+                co2: [370, 380, 375, 385, 380, 370, 375, 380, 385, 375, 380, 370, 385, 375, 380, 370, 380, 375, 385, 380, 370, 375, 380, 370, 385]
+            }
+        };
+    
+        // Function to update the graph based on user selections
+        function updateGraph() {
+            const location1Value = location1.value;
+            const location2Value = location2.value;
+            const pollutantValue = pollutant.value;
+    
+            const data1 = airQualityData[location1Value][pollutantValue];
+            const data2 = airQualityData[location2Value][pollutantValue];
+    
+            // Update the graph
+            myChart.data.datasets[0].data = data1;
+            myChart.data.datasets[1].data = data2;
+            myChart.update();
+        }
+    
+        // Initialize Chart.js graph
+        const myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: Array.from({ length: 25 }, (_, i) => i + 1), // Simulating 25 data points
+                datasets: [
+                    {
+                        label: 'Location 1',
+                        borderColor: '#007bff',
+                        data: airQualityData.delhi.pm2_5, // Default location: Delhi
+                        fill: false,
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Location 2',
+                        borderColor: '#28a745',
+                        data: airQualityData.chennai.pm2_5, // Default location: Chennai
+                        fill: false,
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Time (Hrs)',
+                            color: '#333',
+                            font: {
+                                size: 14
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Concentration (µg/m³)',
+                            color: '#333',
+                            font: {
+                                size: 14
+                            }
+                        },
+                        grid: {
+                            display: true,
+                            color: '#cccccc'
+                        }
+                    }
+                }
+            }
+        });
+    
+        // Add event listeners to dropdowns
+        location1.addEventListener('change', updateGraph);
+        location2.addEventListener('change', updateGraph);
+        pollutant.addEventListener('change', updateGraph);
+    </script> 
+<h1>Real-Time AQI Data for Major Cities</h1>
+
+<!-- Container for AQI data -->
+<div class="container">
+
+    <!-- Time range filter buttons -->
+    <div class="time-filter">
+        <button onclick="updateTable('realtime')">Real-Time</button>
+        <button onclick="updateTable('24hrs')">24 Hours</button>
+        <button onclick="updateTable('7days')">7 Days</button>
+        <button onclick="updateTable('month')">Month</button>
+    </div>
+
+    <!-- AQI Table -->
+    <table class="aqi-table" id="aqiTable">
+        <thead>
+            <tr>
+                <th>CITY</th>
+                <th>AQI</th>
+                <th>PM2.5</th>
+                <th>PM10</th>
+                <th>Ozone (O3)</th>
+                <th>CO</th>
+                <th>SO2</th>
+                <th>NO2</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="good">
+                <td>Delhi</td>
+                <td>50</td>
+                <td>30</td>
+                <td>60</td>
+                <td>30</td>
+                <td>1.0</td>
+                <td>5</td>
+                <td>20</td>
+            </tr>
+            <tr class="moderate">
+                <td>Mumbai</td>
+                <td>90</td>
+                <td>50</td>
+                <td>80</td>
+                <td>40</td>
+                <td>1.2</td>
+                <td>10</td>
+                <td>30</td>
+            </tr>
+            <tr class="unhealthy-sensitive">
+                <td>Bangalore</td>
+                <td>110</td>
+                <td>65</td>
+                <td>90</td>
+                <td>50</td>
+                <td>1.5</td>
+                <td>12</td>
+                <td>40</td>
+            </tr>
+            <tr class="unhealthy">
+                <td>Kolkata</td>
+                <td>160</td>
+                <td>80</td>
+                <td>100</td>
+                <td>60</td>
+                <td>2.0</td>
+                <td>20</td>
+                <td>50</td>
+            </tr>
+            <tr class="very-unhealthy">
+                <td>Chennai</td>
+                <td>210</td>
+                <td>95</td>
+                <td>110</td>
+                <td>70</td>
+                <td>2.2</td>
+                <td>30</td>
+                <td>60</td>
+            </tr>
+            <tr class="hazardous">
+                <td>Pune</td>
+                <td>300</td>
+                <td>120</td>
+                <td>130</td>
+                <td>90</td>
+                <td>3.0</td>
+                <td>40</td>
+                <td>70</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- AQI Chart (simulated chart area) -->
+    <div class="chart-container">
+        <canvas id="aqiChart"></canvas>
+    </div>
+</div>
+
+<!-- JavaScript to handle table update and chart -->
+<script>
+    function updateTable(timeRange) {
+        // You can add dynamic table updating logic here based on the selected time range.
+        // Example: fetch real-time data from API or simulate data changes.
+
+        alert('Time range switched to: ' + timeRange);
+    }
+
+    // Initialize Chart.js to display a real-time graph of AQI for multiple locations.
+    const ct = document.getElementById('aqiChart').getContext('2d');
+    const aqiChart = new Chart(ct, {
+        type: 'line',
+        data: {
+            labels: ['Delhi', 'Mumbai', 'Bangalore', 'Kolkata', 'Chennai', 'Pune'],
+            datasets: [{
+                label: 'AQI over Time',
+                data: [50, 90, 110, 160, 210, 300],
+                borderColor: '#007bff',
+                fill: false,
+                borderWidth: 2
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'AQI Value'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Cities'
+                    }
+                }
+            }
+        }
+    });
+    
+
+</script>  
+
+<section id="aqi" style="display: block; box-sizing: border-box; padding-left: 5%; box-shadow: black;" width="110" height="66">
+   
+    <div>
+        <img src="monitor_img/AQI_predicted for delhi.png" alt="Real Time AQI value ">
+    </div>
+</section>
+
+
+    
+    <!--scale  -->>
+    <section class="aqi-scale">
+        <h2>Air Quality Index Scale</h2>
+        <div class="aqi-grid">
+            <!-- AQI Level 1 -->
+            <div class="aqi-item" style="background-color: #009966;">
+                <div class="aqi-info">
+                    <p class="aqi-range">0 - 50</p>
+                    <p class="aqi-category">Good</p>
+                    <p class="aqi-impact">Air quality is considered satisfactory, and air pollution poses little or no risk.</p>
+                </div>
+                <div class="aqi-image">
+                    <img src="index_img/cartton_shape_4.webp" alt="Good AQI Image" />
+                </div>
+            </div>
+
+            <!-- AQI Level 2 -->
+            <div class="aqi-item" style="background-color: #ffde33;">
+                <div class="aqi-info">
+                    <p class="aqi-range">51 - 100</p>
+                    <p class="aqi-category">Moderate</p>
+                    <p class="aqi-impact">Air quality is acceptable; however, some pollutants may be a concern for sensitive individuals.</p>
+                </div>
+                <div class="aqi-image">
+                    <img src="index_img/cartton_shape_3.webp" alt="Moderate AQI Image" />
+                </div>
+            </div>
+
+            <!-- AQI Level 3 -->
+            <div class="aqi-item" style="background-color: #ff9933;">
+                <div class="aqi-info">
+                    <p class="aqi-range">101 - 150</p>
+                    <p class="aqi-category">Unhealthy for Sensitive Groups</p>
+                    <p class="aqi-impact">Sensitive groups may experience health effects; the general public is less likely to be affected.</p>
+                </div>
+                <div class="aqi-image">
+                    <img src="index_img/cartton_shape_2.webp" alt="Unhealthy for Sensitive Groups Image" />
+                </div>
+            </div>
+
+            <!-- AQI Level 4 -->
+            <div class="aqi-item" style="background-color: #cc0033;">
+                <div class="aqi-info">
+                    <p class="aqi-range">151 - 200</p>
+                    <p class="aqi-category">Unhealthy</p>
+                    <p class="aqi-impact">Everyone may experience health effects; sensitive groups may experience more serious health effects.</p>
+                </div>
+                <div class="aqi-image">
+                    <img src="index_img/cartton_shape_5.webp" alt="Unhealthy AQI Image" />
+                </div>
+            </div>
+
+            <!-- AQI Level 5 -->
+            <div class="aqi-item" style="background-color: #660099;">
+                <div class="aqi-info">
+                    <p class="aqi-range">201 - 300</p>
+                    <p class="aqi-category">Very Unhealthy</p>
+                    <p class="aqi-impact">Health alert: everyone may experience more serious health effects.</p>
+                </div>
+                <div class="aqi-image">
+                    <img src="index_img/cartton_shape_1.webp" alt="Very Unhealthy AQI Image" />
+                </div>
+            </div>
+
+            <!-- AQI Level 6 -->
+            <div class="aqi-item" style="background-color: #7e0023;">
+                <div class="aqi-info">
+                    <p class="aqi-range">301 - 500</p>
+                    <p class="aqi-category">Hazardous</p>
+                    <p class="aqi-impact">Health warnings of emergency conditions; the entire population is more likely to be affected.</p>
+                </div>
+                <div class="aqi-image">
+                    <img src="index_img/cartton_shape_6.webp" alt="Hazardous AQI Image" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 AQI Monitoring. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
